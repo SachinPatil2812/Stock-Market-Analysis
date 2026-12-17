@@ -1,0 +1,612 @@
+/* ApexTrade Market Terminal — Dark TradingView-inspired Stylesheet */
+
+:root {
+  color-scheme: dark;
+
+  --bg-primary: #070b14;
+  --bg-secondary: #0d1424;
+  --bg-card: #111a2e;
+  --bg-elevated: #16223a;
+  --border-subtle: #1e2d4a;
+  --border-strong: #33476b;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-indigo: #818cf8;
+  --bull: #22c55e;
+  --bull-bg: rgba(34, 197, 94, 0.14);
+  --bull-border: rgba(34, 197, 94, 0.42);
+  --bear: #ff5a65;
+  --bear-bg: rgba(255, 90, 101, 0.14);
+  --bear-border: rgba(255, 90, 101, 0.42);
+  --neutral-bg: rgba(148, 163, 184, 0.14);
+  --neutral-border: rgba(148, 163, 184, 0.35);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+
+  --scrollbar-thumb: #33476b;
+  --scrollbar-track: #0a101d;
+  --target-size: 24px;
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .stApp {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* App Shell & Typography */
+.stApp {
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.06), transparent 45%),
+              linear-gradient(180deg, var(--bg-primary) 0%, #090f1c 100%);
+  color: var(--text-primary);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.block-container {
+  padding-block-start: 1.25rem;
+  padding-block-end: 2.5rem;
+  max-inline-size: 1440px;
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+  background-color: var(--bg-secondary);
+  border-inline-end: 1px solid var(--border-subtle);
+}
+
+section[data-testid="stSidebar"] .block-container {
+  padding-block-start: 1rem;
+}
+
+/* Accessible touch targets & focus rings */
+:where(button, input, select, textarea, [role="tab"], [role="button"]) {
+  min-block-size: var(--target-size);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Brand Banner */
+.sidebar-brand {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.08));
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.sidebar-brand-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.sidebar-brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-block-start: 0.2rem;
+}
+
+.sidebar-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-block: 0.9rem 0.45rem;
+}
+
+/* Main Ticker Header */
+.ticker-hero {
+  container: ticker-hero / inline-size;
+  background: linear-gradient(135deg, rgba(17, 26, 46, 0.96), rgba(13, 20, 36, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.9rem;
+  padding: 1.1rem 1.35rem;
+  margin-block-end: 1rem;
+}
+
+.ticker-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ticker-identity {
+  min-inline-size: 0;
+  flex: 1 1 260px;
+}
+
+.ticker-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ticker-name {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ticker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.exchange-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.ticker-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-start: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ticker-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+@container ticker-hero (inline-size < 620px) {
+  .ticker-price-block {
+    align-items: flex-start;
+  }
+}
+
+.hero-price {
+  font-size: clamp(1.55rem, 1.25rem + 1.2vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.delta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta-bull {
+  background-color: var(--bull-bg);
+  border: 1px solid var(--bull-border);
+  color: var(--bull);
+}
+
+.delta-bear {
+  background-color: var(--bear-bg);
+  border: 1px solid var(--bear-border);
+  color: var(--bear);
+}
+
+.delta-neutral {
+  background-color: var(--neutral-bg);
+  border: 1px solid var(--neutral-border);
+  color: var(--text-secondary);
+}
+
+.freshness-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.freshness-delayed {
+  color: var(--warning);
+  font-weight: 500;
+}
+
+.freshness-live {
+  color: var(--bull);
+  font-weight: 500;
+}
+
+/* KPI Grid for Market Overview & Technical Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.2rem), 1fr));
+  gap: 0.75rem;
+  margin-block-end: 1.15rem;
+}
+
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  min-block-size: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  margin-block: 0.2rem;
+}
+
+.kpi-value-bull {
+  color: var(--bull);
+}
+
+.kpi-value-bear {
+  color: var(--bear);
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range Bar inside Day High/Low & 52W High/Low Cards */
+.range-track {
+  position: relative;
+  block-size: 0.35rem;
+  background-color: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  margin-block: 0.4rem 0.25rem;
+  overflow: hidden;
+}
+
+.range-fill {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--accent-indigo), var(--accent));
+  border-radius: 999px;
+}
+
+/* Insight & Signal Cards */
+.insight-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+  margin-block-end: 1rem;
+}
+
+.insight-panel p {
+  text-wrap: pretty;
+  margin-block-end: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.7rem;
+  margin-block-start: 0.75rem;
+}
+
+.signal-item {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.25rem;
+}
+
+.signal-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.signal-detail {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Highlight cards (Best / Worst Performer) */
+.mover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.85rem;
+  margin-block-end: 1rem;
+}
+
+.mover-card {
+  border-radius: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+}
+
+.mover-card-bull {
+  border-color: var(--bull-border);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), var(--bg-card));
+}
+
+.mover-card-bear {
+  border-color: var(--bear-border);
+  background: linear-gradient(135deg, rgba(255, 90, 101, 0.08), var(--bg-card));
+}
+
+/* Chart Container Card */
+.chart-toolbar-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-block: 0.25rem 0.5rem;
+}
+
+/* Watchlist Market Pulse Strip */
+.ticker-tape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 0.85rem;
+}
+
+.tape-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.55rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tape-chip-active {
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.10);
+}
+
+.tape-sym {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tape-price {
+  color: var(--text-secondary);
+}
+
+.tape-bull {
+  color: var(--bull);
+  font-weight: 600;
+}
+
+.tape-bear {
+  color: var(--bear);
+  font-weight: 600;
+}
+
+.tape-neutral {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Period Stats Bar inside Charts Tab */
+.period-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.55rem;
+  margin-block: 0.5rem 0.65rem;
+}
+
+.period-stat-pill {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.period-stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.period-stat-val {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-block-start: 0.12rem;
+}
+
+/* Fundamental Metric Chips */
+.fund-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 0.25rem 0.85rem;
+}
+
+.fund-pill {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fund-pill strong {
+  color: var(--text-primary);
+}
+
+/* Trend Score Bar */
+.score-track {
+  inline-size: 100%;
+  block-size: 0.45rem;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.18);
+  margin-block-start: 0.65rem;
+  overflow: hidden;
+}
+
+.score-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Streamlit Tabs & Controls Refinement */
+.stTabs [data-baseweb="tab-list"] {
+  gap: 0.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block-end: 0.25rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 0.45rem 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+div[data-testid="stDataFrame"] {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* High contrast & Forced Colors Mode support */
+@media (prefers-contrast: more) {
+  .kpi-card,
+  .ticker-hero,
+  .insight-panel,
+  .signal-item,
+  .mover-card {
+    border-color: var(--border-strong);
+  }
+
+  .kpi-label,
+  .ticker-meta-row,
+  .signal-detail {
+    color: var(--text-secondary);
+  }
+}
+
+@media (forced-colors: active) {
+  .kpi-card,
+  .ticker-hero,
+  .insight-panel,
+  .signal-item,
+  .mover-card,
+  .delta-badge,
+  .ticker-pill,
+  .exchange-pill {
+    border: 1px solid CanvasText;
+  }
+
+  .range-track {
+    border: 1px solid CanvasText;
+  }
+
+  .range-fill {
+    background: Highlight;
+  }
+}
